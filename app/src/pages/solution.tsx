@@ -18,6 +18,8 @@ import { ScrollRow } from "@/components/scroll-row";
 import { HackathonChapter, hasHackathon } from "@/components/hackathon";
 import { PathwayChapter, hasPathway } from "@/components/pathway";
 import { RedesignBar, RequestDesign } from "@/components/redesign-bar";
+import { ShowcaseView } from "@/components/showcase/showcase-view";
+import { showcaseOf, type StandardChapter } from "@/lib/showcase";
 import { cn } from "@/lib/utils";
 
 const serif = "font-[family-name:var(--font-serif)]";
@@ -87,7 +89,39 @@ export function SolutionPage() {
   const solAccent = look?.accent ?? (shown.blueprint ? pal[0] : accent);
   const solAccent2 = look?.accent2 ?? (shown.blueprint ? pal[1] : accent);
   const bar = <RedesignBar id={id} set={sol.set} classification={uc.data?.classification} preview={preview || !sol.data} setPreview={setPreview} lastEvidence={uc.data?.lastSignal} />;
+  const showcase = showcaseOf(shown);
+  if (showcase)
+    return (
+      <ShowcaseView
+        key={shown === proposal ? "proposal" : "current"}
+        s={shown}
+        sc={showcase}
+        id={id}
+        account={uc.data?.account}
+        owner={uc.data?.owner}
+        classification={uc.data?.classification}
+        bar={bar}
+        logo={brand.logo}
+        fallback={brand}
+        renderStandard={(c) => <StandardChapterView c={c} s={shown} />}
+        standardTitle={standardTitle}
+      />
+    );
   return <SolutionView key={shown === proposal ? "proposal" : "current"} bar={bar} s={shown} id={id} account={uc.data?.account} classification={uc.data?.classification} owner={uc.data?.owner} accent={solAccent} accent2={solAccent2} />;
+}
+
+const STANDARD_TITLE: Record<StandardChapter, string> = { story: "Today and tomorrow", build: "The solution", golive: "Get it live", plan: "Delivery plan", value: "Value and risks" };
+const standardTitle = (c: StandardChapter) => STANDARD_TITLE[c] ?? c;
+
+/** A standard chapter shown after a showcase's own chapters. */
+function StandardChapterView({ c, s }: { c: StandardChapter; s: Solution }) {
+  const bp = s.blueprint;
+  if (c === "value") return <ValueSection s={s} />;
+  if (c === "plan") return <PlanSection s={s} />;
+  if (c === "story") return <StorySection s={s} />;
+  if (c === "golive" && bp) return <GoLiveSection b={bp} s={s} />;
+  if (c === "build" && bp) return <BlueprintKit b={bp} s={s} />;
+  return null;
 }
 
 /** Curated accent pairs; a use case without its own look gets one picked from its id, so pages differ. */

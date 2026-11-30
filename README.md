@@ -28,6 +28,7 @@ Your customers, logos, data and settings are kept. Only the shared code, list co
 |---|---|
 | `app/src/` | Shared app code (do not edit per customer) |
 | `app/radar.config.template.ts` | The one file that holds your customers, colours, logos and names |
+| `app/src/lib/showcase.ts` | The contract for a use case's own design format (optional `showcase` in a design) |
 | `schema/lists.json` | The six SharePoint lists (Customers-704f56 also holds the content store; SEAgentCalls-704f56 carries the SE agent calls) |
 | `prompts/daily-refresh.template.md` | The Work IQ refresh (twice a day) |
 | `prompts/source-analysis-protocol.md` | How every transcript and email is analysed, statement by statement, with a coverage check |
@@ -80,7 +81,17 @@ never changes. No version tags and no GitHub releases: earlier versions live onl
 Keep everything customer-neutral: no customer names, logos or figures in the repository. Examples use fictitious companies.
 
 ## Where content lives
-The app holds no use-case content in code. Solution designs, images, wave plans, what-if scenarios and redesign requests are rows in Customers-704f56 (DocKind, DocRef, DocVersion, DocStatus). The refresh proposes a new design when a use case's route changes; you accept or reject it in the app.
+The app holds no use-case content in code. Solution designs (with their own format when they have one), images, wave plans, what-if scenarios and redesign requests are rows in Customers-704f56 (DocKind, DocRef, DocVersion, DocStatus). The refresh proposes a new design when a use case's route changes; you accept or reject it in the app.
+
+## Every use case its own format
+A design can carry its own format (`showcase`, contract in `app/src/lib/showcase.ts`): its own chapters in the customer's
+voice, the customer's brand colours and logo, and, when the answer is an app, a clickable prototype of that app with a
+guided tour. The blocks (hero, flow, modes, roles, layers, AI ladder, data model, access, timeline, cards, tables,
+metrics, licence slider) are building blocks, not a template: each use case picks, orders and fills its own from its own
+material (the customer's specifications, user journey, screens and presentations), so no two look alike. Never copy
+another use case's chapters or screens. Standard chapters such as value and risks can follow (`keepStandard`).
+The format is stored inside the design document as a new version, so the earlier design stays in the history. Click
+through every chapter and screen before storing it.
 
 ## Sharing with account teams
 You edit; they read. A read-only app per customer shows that account's use cases, designs, roadmap and FinOps, without evidence, internal questions or any other customer. See `optional/read-only-customer-app/README.md`.

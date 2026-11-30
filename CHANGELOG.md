@@ -2,6 +2,17 @@
 
 Only the latest kit version is kept and distributed. Earlier versions remain in the Git history only.
 
+## 1.14.0 — Every use case can have its own design format
+- A design can now carry its own format (`showcase`): its own chapters, the customer's brand and, when the answer is an
+  app, a clickable prototype of that app with a guided tour. The contract is `app/src/lib/showcase.ts`; the page is
+  drawn by `app/src/components/showcase/`. Designs without it keep the standard chapters, so nothing changes for them.
+- Building blocks, not a template: hero, flow, operating modes, roles, today-versus-target, layers, AI ladder, data model,
+  access, timeline, cards, tables, metrics and a licence slider (seats, price tiers, add-ons and pooled capacity, cost
+  live). Each use case picks and orders its own; standard chapters such as value and risks can follow.
+- The use case page takes the design's brand (band, background and the Solution experience button).
+- Rule: each use case gets a format of its own, built from that use case's own material (specifications, user journey,
+  screens, presentation) and in its customer's brand. Never reuse another use case's chapters or screens.
+
 ## 1.13.2 — One kit file, one visual guide
 - New `START-HERE.html`: the visual install guide (what the radar does, the eight-agent board, what to have ready, the five
   install steps with copy buttons, how to update, FAQ). It is in the zip and also shared next to it.

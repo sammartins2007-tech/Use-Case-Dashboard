@@ -69,6 +69,7 @@ import { routeOf } from "@/lib/routes";
 import { caseValue, usd0 } from "@/lib/kpi";
 import { ToneBadge } from "@/lib/tones";
 import { brandOf, inkOf } from "@/lib/brands";
+import { showcaseOf } from "@/lib/showcase";
 import { externalUrl, safeUrl } from "@/lib/safe-url";
 import { cn } from "@/lib/utils";
 
@@ -262,6 +263,8 @@ function UseCaseDossier({ u, signals, features, nav }: { u: UseCase; signals: Si
   const qs = questions(u);
   const brand = brandOf(u.account);
   const accent = inkOf(brand.primary);
+  /** A design told as a branded showcase also brands the dossier header (customer surface, band and call to action). */
+  const scBrand = showcaseOf(designSet.data?.current?.data)?.brand;
   const route = routeOf(u.classification);
   const sources = parseSources(u.sources);
   const related = parseRelated(u.relatedUseCases);
@@ -318,9 +321,9 @@ function UseCaseDossier({ u, signals, features, nav }: { u: UseCase; signals: Si
 
   return (
     <div ref={ref}>
-      <div ref={headRef} className="-mx-6 border-b border-border bg-[#F3F8FD] px-6 pt-3">
+      <div ref={headRef} className="-mx-6 border-b border-border bg-[#F3F8FD] px-6 pt-3" style={scBrand?.surface ? { background: scBrand.surface } : undefined}>
         {/* Brand band with the few actions */}
-        <div className="flex flex-wrap items-center gap-3 overflow-hidden rounded-2xl border border-border bg-white py-1 pr-3" style={{ borderTop: `4px solid ${brand.primary}` }}>
+        <div className="flex flex-wrap items-center gap-3 overflow-hidden rounded-2xl border border-border bg-white py-1 pr-3" style={{ borderTop: `4px solid ${scBrand?.primary ?? brand.primary}` }}>
           <Link to={`/customer/${encodeURIComponent(u.account ?? "Internal")}`} className="flex h-10 items-center px-4" aria-label={`${u.account ?? "Internal"} customer page`}>
             {brand.logo ? <img src={brand.logo} alt={`${u.account ?? "Microsoft"} logo`} className="max-h-7 max-w-[120px] object-contain" /> : <span>{u.account}</span>}
           </Link>
@@ -351,8 +354,12 @@ function UseCaseDossier({ u, signals, features, nav }: { u: UseCase; signals: Si
             )}
             {demo && Array.isArray(demo.tracks) && <IqDemoPlayer scenario={demo} open={demoOpen} onOpenChange={setDemoOpen} />}
             {hasSolution(u.id) && (
-              <Link to={`/use-case/${u.id}/solution`} className="inline-flex h-8 items-center gap-1.5 rounded-md border px-3 text-sm font-medium shadow-sm hover:bg-muted" style={{ borderColor: accent, color: accent }}>
-                <Sparkles className="size-4" aria-hidden /> Solution experience
+              <Link
+                to={`/use-case/${u.id}/solution`}
+                className={cn("inline-flex h-8 items-center gap-1.5 rounded-md border px-3 text-sm font-medium shadow-sm", scBrand ? "text-white hover:opacity-90" : "hover:bg-muted")}
+                style={scBrand ? { background: scBrand.primary, borderColor: scBrand.primary } : { borderColor: accent, color: accent }}
+              >
+                <Sparkles className="size-4" aria-hidden style={scBrand ? { color: scBrand.accent } : undefined} /> Solution experience
               </Link>
             )}
             {!READ_ONLY && (
