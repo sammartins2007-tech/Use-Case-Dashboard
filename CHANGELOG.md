@@ -2,6 +2,9 @@
 
 Only the latest kit version is kept and distributed. Earlier versions remain in the Git history only.
 
+## 1.14.1 — Repository rules for coding agents
+- Added `.github/copilot-instructions.md`: what belongs in this public repository and what never does, the release flow and the way of working. No change to the app, the agents or the install.
+
 ## 1.14.0 — Every use case can have its own design format
 - A design can now carry its own format (`showcase`): its own chapters, the customer's brand and, when the answer is an
   app, a clickable prototype of that app with a guided tour. The contract is `app/src/lib/showcase.ts`; the page is
